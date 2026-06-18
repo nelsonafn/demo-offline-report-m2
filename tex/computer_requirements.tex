@@ -1,0 +1,162 @@
+\chapter{Requisitos Computacionais para um Sistema CV-QKD}
+\label{chapter:computer_requirements}
+
+% ---------------------------------------------------------------------------
+% Placeholder text using lipsum. Acronyms, citations, tables, and figures are kept.
+% ---------------------------------------------------------------------------
+
+\lipsum[1-2]
+O protocolo \gls*{CV-QKD} permite distribuição segura de chaves, conforme discutido em~\cite{pirandola2020advances}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[trim= 180 0 180 0,clip,width=\textwidth]{images/general_cv-qkd_system.pdf}
+    \caption{Diagrama geral para um sistema CV-QKD, incluindo sistema computacional, \textit{frontend} óptico e canal.}
+    \label{fig:datapath_multi_simd}
+\end{figure}
+
+\section{Demandas de Processamento para um Sistema CV-QKD}
+
+\lipsum[3]
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{images/cv-qkd_postprocessing.pdf}
+    \caption{Diagrama geral das etapas de processamento de informação envolvidas em um sistema CV-QKD.}
+    \label{fig:cv-qkd_postprocessing}
+\end{figure}
+
+\lipsum[4]
+O algoritmo de reconciliação utiliza códigos \gls*{LDPC} e \gls*{MET}, conforme mostrado em~\cite{milicevic2018metldpc, li2020high}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{images/cv-qkd_dsp.pdf}
+    \caption{Diagrama geral das etapas de DSP envolvidas na codificação e recuperação de informação nas quadraturas da luz em um sistema CV-QKD.}
+    \label{fig:cv-qkd_dsp}
+\end{figure}
+
+\section{Perfis de Carga de Trabalho para um Sistema CV-QKD}
+\label{sec:workload_profile}
+
+\lipsum[5]
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\begin{threeparttable}[b]
+\caption{Parâmetros de transmissão definidos para quantização de operações.}
+\label{tab:op_parametros}
+\begin{tabular}{ll}\toprule
+\textbf{Parâmetro} & \textbf{Valor} \\\midrule
+Total de amostras no transmissor & $9{,}85 \times 10^{9}$\\
+Número de símbolos transmitidos por bloco & $1{,}0 \times 10^{9}$\\
+Total de bits transmitidos \tnote{1} & $1{,}182 \times 10^{11}$\\
+Total de amostras no receptor & $5{,}0 \times 10^{9}$\\
+Número de símbolos no receptor & $1{,}0 \times 10^{9}$\\
+Tamanho da constelação \tnote{2}  & $64$\\
+Quantidade de modos      & $2$\\
+Comprimento do conformador de pulso & $4096$\\
+Valor de compensação \tnote{3}  & $2{,}0 \times 10^{5}$ \\
+Comprimento do equalizador adaptativo & $15$\\
+Nº de fases de teste para algoritmo BPS \tnote{3} & $64$\\
+Tamanho da janela para algoritmo BPS/Viterbi\tnote{3}    & $35$\\ \bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item[1] Total de amostras multiplicado pela resolução do DAC (12 bits). 
+\item[2] A quantidade de bits codificados e extraídos dos símbolos complexos podem variar de acordo com a constelação escolhida.
+\item[3] Parâmetros para os algoritmos de recuperação de fase e frequência no receptor.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Métricas de Desempenho}
+
+\lipsum[6]
+Métricas como \gls*{bps}, \gls*{GSPS}, \gls*{FER} e \gls*{PA} são relevantes para avaliação do sistema.
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Quantidade de operações complexas por bloco no transmissor.}
+\label{tab:op_alice_dsp}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l|l|l|l|l|l|l}
+\textbf{Bloco} & \textbf{Somas} & \textbf{Multiplicações} & \textbf{Divisões} & \textbf{Raiz Quadrada} & \textbf{Leituras} & \textbf{Escritas} \\ \hline
+Gerador de Bits Aleatórios & - & - & - & - & - & - \\ \hline
+Casador de Distribuição & $0{,}00$& $63{,}00$& $0{,}00$& $0{,}00$& $64{,}00$& $64{,}00$\\ \hline
+Modulação Digital & $0{,}00$& $0{,}00$& $0{,}00$& $0{,}00$& $1{,}182 \times 10^{11}$& $1{,}0 \times 10^{9}$\\ \hline
+\textit{Upsampling} & $0{,}00$& $0{,}00$& $0{,}00$& $0{,}00$& $1{,}0 \times 10^{9}$& $9{,}85 \times 10^{9}$\\ \hline
+Formatador de pulso RRC & $4{,}03 \times 10^{13}$& $4{,}03 \times 10^{13}$& $0{,}00$& $0{,}00$& $9{,}85 \times 10^{9}$& $9{,}85 \times 10^{9}$\\ \hline
+\textbf{Total} & $4{,}03 \times 10^{13}$& $4{,}03 \times 10^{13}$& $0{,}00$& $0{,}00$& $1{,}29 \times 10^{11}$& $1{,}39 \times 10^{11}$\\ \hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Quantidade de operações simples por bloco no transmissor.}
+\label{tab:op_alice_simples_dsp}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l|l|l|l|l|l|l}
+\textbf{Bloco} & \textbf{Somas} & \textbf{Multiplicações} & \textbf{Divisões} & \textbf{Raiz Quadrada} & \textbf{Leituras} & \textbf{Escritas} \\ \hline
+Gerador de Bits Aleatórios & - & - & - & - & - & - \\ \hline
+Casador de Distribuição & $4{,}0 \times 10^{9}$& $2{,}0 \times 10^{9}$& $422{,}00$& $0{,}00$& $4{,}0 \times 10^{9}$& $6{,}60 \times 10^{10}$\\ \hline
+Modulação Digital & $0{,}00$& $0{,}00$& $0{,}00$& $0{,}00$& $2{,}36 \times 10^{11}$& $2{,}0 \times 10^{9}$\\ \hline
+\textit{Upsampling} & $0{,}00$& $0{,}00$& $0{,}00$& $0{,}00$& $2{,}0 \times 10^{9}$& $1{,}97 \times 10^{10}$\\ \hline
+Formatador de pulso RRC & $1{,}61 \times 10^{14}$& $1{,}61 \times 10^{14}$& $0{,}00$& $0{,}00$& $1{,}97 \times 10^{10}$& $1{,}97 \times 10^{10}$\\ \hline
+\textbf{Total} & $1{,}61 \times 10^{14}$& $1{,}61 \times 10^{14}$& $422{,}00$& $0{,}00$& $2{,}62 \times 10^{11}$& $3{,}44 \times 10^{11}$\\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\lipsum[7]
+A contabilização das operações do módulo de geração de bits aleatórios não faz parte do escopo deste trabalho, pois seu funcionamento depende da tecnologia física utilizada para a obtenção de aleatoriedade (fonte de entropia) e do pós-processamento aplicado para a sua extração eficiente. Nesse contexto, o módulo será desenvolvido separadamente e integrado ao sistema como um componente especializado. A quantidade de operações complexas e operações simples necessárias a serem implementadas no módulo receptor referente ao \gls*{DSP} pode ser visualizada nas Tabelas \ref{tab:op_bob_dsp} e  \ref{tab:op_bob_simples_dsp}.
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Quantidade de operações complexas por bloco no receptor.}
+\label{tab:op_bob_dsp}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l|l|l|l|l|l|l}
+\textbf{Bloco} & \textbf{Somas} & \textbf{Multiplicações} & \textbf{Divisões} & \textbf{Raiz Quadrada} & \textbf{Leituras} & \textbf{Escritas} \\ \hline
+Filtragem Casada RRC & $4{,}03 \times 10^{13}$ & $4{,}03 \times 10^{13}$ & $0{,}00$& $0{,}00$& $9{,}85 \times 10^9$ & $9{,}85 \times 10^9$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Sincronização de Símbolo\\ e Decimação\end{tabular} & $0{,}00$& $0{,}00$& $0{,}00$& $0{,}00$& $9{,}85 \times 10^9$ & $2{,}0 \times 10^5$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Compensação da Dispersão\\ Cromática\end{tabular} & $2{,}11 \times 10^{7}$ & $1{,}41 \times 10^{7}$ & $0$ & $0{,}00$& $4{,}0 \times 10^5$ & $2{,}0 \times 10^5$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Estimativa de Offset de\\ Frequência\end{tabular} & $4{,}12\times 10^{6}$ & $5{,}92\times 10^{6}$ & $0{,}00$& $0{,}00$& $2{,}0 \times 10^5$ & $2{,}0 \times 10^5$ \\ \hline
+Equalização Adaptativa & $2{,}40 \times 10^{11}$ & $2{,}40 \times 10^{11}$ & $4{,}0 \times 10^5$ & $2{,}00$& $1{,}0 \times 10^9$ & $1{,}0 \times 10^9$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Recuperação da Fase\\ de Portadora\end{tabular} & $1{,}72\times 10^{4}$ & $8{,}34 \times 10^3$ & $0{,}00$& $0{,}00$& $1{,}0 \times 10^9$ & $1{,}0 \times 10^9$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Correção de Rotações\\ Residuais\end{tabular} & $1{,}40 \times 10^{10}$ & $1{,}0 \times 10^{10}$ & $1{,}0 \times 10^{10}$ & $10{,}00$& $2{,}0 \times 10^9$ & $1{,}0 \times 10^9$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Descasador de Distribuição\end{tabular} & -& -& -& - & - & - \\ \hline
+\textbf{Total} &$4{,}06 \times 10^{13}$ & $4{,}06 \times 10^{13}$ & $1{,}0 \times 10^{10}$ & $12$ & $2{,}37 \times 10^{10}$ & $1{,}29 \times 10^{10}$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Quantidade de operações simples por bloco no receptor.}
+\label{tab:op_bob_simples_dsp}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l|l|l|l|l|l|l}
+\textbf{Bloco} & \textbf{Somas} & \textbf{Multiplicações} & \textbf{Divisões} & \textbf{Raiz Quadrada} & \textbf{Leituras} & \textbf{Escritas} \\ \hline
+Filtragem Casada RRC & $1{,}61 \times 10^{14}$ & $1{,}61 \times 10^{14}$ & $0{,}00$ & $0{,}00$ & $1{,}97 \times 10^{10}$ & $1{,}97 \times 10^{10}$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Sincronização de Símbolo\\ e Decimação\end{tabular} & $0{,}00$ & $0{,}00$ & $0{,}00$ & $0{,}00$ & $1{,}97 \times 10^{10}$ & $4{,}00 \times 10^{5}$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Compensação da Dispersão\\ Cromática\end{tabular} & $7{,}04 \times 10^{7}$ & $5{,}64 \times 10^{7}$ & $0{,}00$ & $0{,}00$ & $8{,}00 \times 10^{5}$ & $4{,}00 \times 10^{5}$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Estimativa de Offset de\\ Frequência\end{tabular} & $2{,}01 \times 10^{7}$ & $2{,}37 \times 10^{7}$ & $0{,}00$ & $0{,}00$ & $4{,}00 \times 10^{5}$ & $4{,}00 \times 10^{5}$ \\ \hline
+Equalização Adaptativa & $9{,}60 \times 10^{11}$ & $9{,}60 \times 10^{11}$ & $8{,}00 \times 10^{5}$ & $4{,}00$ & $2{,}00 \times 10^{9}$ & $2{,}00 \times 10^{9}$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Recuperação da Fase\\ de Portadora\end{tabular} & $5{,}10 \times 10^{4}$ & $3{,}34 \times 10^{4}$ & $0{,}00$ & $0{,}00$ & $2{,}00 \times 10^{9}$ & $2{,}00 \times 10^{9}$ \\ \hline
+\begin{tabular}[c]{@{}l@{}}Correção de Rotações\\ Residuais\end{tabular} & $9{,}80 \times 10^{10}$ & $4{,}00 \times 10^{10}$ & $2{,}00 \times 10^{10}$ & $20{,}00$& $4{,}00 \times 10^{9}$ & $2{,}00 \times 10^{9}$ \\ \hline
+Descasador de Distribuição & $1{,}26 \times 10^{14}$ & $1{,}03 \times 10^{12}$ & $1{,}31 \times 10^{13}$ & $1{,}28 \times 10^{11}$ & $1{,}00 \times 10^{9}$ & $2{,}00 \times 10^{9}$ \\ \hline
+\textbf{Total} & $2{,}89 \times 10^{14}$ & $1{,}63 \times 10^{14}$ & $1{,}31 \times 10^{13}$ & $1{,}28 \times 10^{11}$ & $4{,}84 \times 10^{10}$ & $2{,}57 \times 10^{10}$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\lipsum[8]
+% End of placeholder

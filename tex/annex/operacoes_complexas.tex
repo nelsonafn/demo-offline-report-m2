@@ -1,0 +1,76 @@
+Para contabilizar as operações básicas (soma e multiplicação) necessárias para realizar operações entre dois números complexos, é necessário primeiramente analisar cada operação separadamente.
+
+Considerando dois números complexos na forma:
+
+$a = a_r + a_i i$
+
+$b = b_r + b_i i$
+
+Onde $a_r$, $a_i$, $b_r$ e $b_i$ são números reais.
+
+\section{Soma de Números Complexos}
+
+A soma de dois números complexos é dada por:
+
+$(a_r + a_i i) + (b_r + b_i i) = (a_r + b_r) + (a_i + b_i)i$
+
+Operações necessárias:
+
+\begin{itemize}
+    \item 2 somas reais (uma para a parte real e outra para a parte imaginária)
+    \item 0 multiplicações reais
+\end{itemize}
+
+% TODO: verificar
+\section{Multiplicação de Números Complexos}
+
+A multiplicação de dois números complexos é dada por:
+
+$(a_r + a_i i) \times (b_r + b_i i) = (a_r \times b_r - a_i \times b_i) + (a_r \times b_i + a_i \times b_r)i$
+
+Operações necessárias:
+
+\begin{itemize}
+    \item 2 somas/subtrações reais (uma subtração para a parte real e uma soma para a parte imaginária)
+    \item 4 multiplicações reais ($a_r \times b_r$, $a_i \times b_i$, $a_r \times b_i$, $a_i \times b_r$)
+\end{itemize}
+
+% TODO: verificar
+\section{Divisão de Números Complexos}
+
+A divisão de dois números complexos pode ser calculada como:
+
+$\frac{a_r + a_i i}{b_r + b_i i} = \frac{(a_r + a_i i)(b_r - b_i i)}{(b_r + b_i i)(b_r - b_i i)} = \frac{(a_r b_r + a_i b_i) + (a_i b_r - a_r b_i)i}{b_r^2 + b_i^2}$
+
+Operações necessárias:
+
+\begin{itemize}
+    \item 5 somas/subtrações reais (2 para o numerador e 1 para o denominador, mais 2 para a normalização final)
+    \item 6 multiplicações reais (4 para o numerador, 2 para o denominador)
+    \item 2 divisões reais (que podem ser decompostas em multiplicações pelo inverso)
+\end{itemize}
+
+% TODO: verificar
+\section{Raiz Quadrada de um Número Complexo}
+
+Para calcular a raiz quadrada de um número complexo $a = a_r + a_i i$, podemos usar a forma polar:
+
+\begin{enumerate}
+    \item Converter para forma polar: $a = |a|e^{i\theta}$ onde $|a| = \sqrt{a_r^2 + a_i^2}$ e $\theta = \arctan(a_i/a_r)$
+    \item Calcular a raiz: $\sqrt{a} = \sqrt{|a|}e^{i\theta/2}$
+    \item Converter de volta para forma retangular: $\sqrt{a} = \sqrt{|a|}\cos(\theta/2) + i\sqrt{|a|}\sin(\theta/2)$
+\end{enumerate}
+
+Operações necessárias:
+
+\begin{itemize}
+    \item Aproximadamente 8 somas/subtrações reais
+    \item Aproximadamente 8 multiplicações reais
+    \item 2 operações de raiz quadrada real
+    \item 2 operações trigonométricas (seno e cosseno)
+    \item 1 operação de arcotangente
+\end{itemize}
+
+% As operações trigonométricas e a raiz quadrada real podem ser decompostas em séries de operações básicas, mas a contagem exata dependerá do algoritmo específico utilizado para implementá-las.
+
+% Em resumo, a complexidade computacional em termos de operações básicas aumenta significativamente à medida que passamos da soma (mais simples) para a raiz quadrada (mais complexa).

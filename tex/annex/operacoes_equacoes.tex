@@ -1,0 +1,120 @@
+As operações elementares para cada bloco do sistema foram estimadas a partir dos algoritmos implementados no \textit{framework CV-QKD-ModSim}. A partir da análise individual de cada algoritmo foram definidas equações parametrizáveis aproximadas para contabilizar somas/subtrações, multiplicações, divisões, raiz quadrada, leitura e escrita de dados.
+
+Na Tabela \ref{tab:parametros} estão descritos os parâmetros que influenciam na quantidade de operações realizadas, juntamente com os símbolos que serão utilizados na descrição das equações.
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Parâmetros e seus respectivos símbolos}
+\label{tab:parametros}
+\begin{tabular}{ll}\toprule
+\textbf{Parâmetro} & \textbf{Símbolo} \\ \midrule
+Total de bits transmitidos& $N_{bits}$  \\
+Total de símbolos no transmissor& $Tx_{\text{symbols}}$  \\
+Total de amostras no transmissor& $Tx_{\text{samples}}$  \\
+Total de símbolos no receptor& $Rx_{\text{symbols}}$  \\
+Total de amostras no receptor& $Rx_{\text{samples}}$  \\
+Tamanho da constelação& $M$                   \\
+Quantidade de modos                 & $N_{\text{modes}}$    \\
+Comprimento do conformador de pulso & $N_{\text{RRC}}$      \\
+Valor de compensação& $N_{\text{comp}}$  \\
+Comprimento do equalizador adaptativo  & $L_{\text{eq}}$    \\
+Nº de fases de teste para algoritmo BPS   & $N_{\phi}$      \\
+Tamanho da janela para algoritmo BPS/Viterbi& $N_{\text{window}}$ 
+\\ \bottomrule\end{tabular}
+\end{table}
+
+As Tabelas \ref{tab:equacoes} e \ref{tab:equacoesRW} descrevem as equações aproximadas para cada operação considerando números complexos, exceto para o bloco Descasador de Distribuição, onde são contabilizadas as operações com números reais (operações simples). Sendo a primeira para operações matemáticas e a segunda para os processos de leitura e escrita.
+
+% \begin{table}[htpb]
+% \renewcommand{\arraystretch}{1.5}
+% \centering
+% \caption{Parâmetros e seus respectivos símbolos}
+% \label{tab:equacoes}
+% \begin{adjustbox}{max width=\textwidth}
+% \begin{tabular}{m{10em} m{15em} m{20em} m{8em} l}\toprule
+% \textbf{Bloco} & \textbf{Soma} & \textbf{Multiplicação} & \textbf{Divisão} & \textbf{Raiz Quadrada} \\ \midrule
+% \textbf{Transmissor} &&&&\\
+% Casador de Distribuição & $17 \cdot M + 4 \cdot Tx_{\text{symbols}} + 201$ &
+% $2 \cdot Tx_{\text{symbols}}$ &
+% $5 \cdot M + 102$& - \\
+% Modulação Digital &&&& \\
+% \textit{Upsampling} &&&& \\
+% Formatador de pulso RRC & $Tx_{\text{samples}} \cdot N_{\text{RRC}} - 1$&$Tx_{\text{samples}} \cdot N_{\text{RRC}}$&&\\
+% \textbf{Receptor} &&&&\\ 
+% Filtragem Casada RRC &$Rx_{\text{samples}} \cdot N_{\text{RRC}}$&$Rx_{\text{samples}} \cdot (N_{\text{RRC}} - 1)$&--& --\\
+% Sincronização de Símbolo e Decimação &&&& \\
+% Compensação da Dispersão \\ Cromática &$6 \cdot N_{\text{comp}} \cdot \log_2(N_{\text{comp}})$&$4 \cdot N_{\text{comp}} \cdot \log_2(N_{\text{comp}})$&& \\
+% Estimativa de Offset de Frequência&$3 \cdot N_{\text{comp}} + N_{\text{comp}} \cdot \log_2(N_{\text{comp}})$&$12 \cdot N_{\text{comp}} + N_{\text{comp}} \cdot \log_2(N_{\text{comp}}) + 3$&& \\
+% Equalização Adaptativa &$N_{\text{comp}}^2 \cdot N_{\text{modes}}^2 + (N_{\text{comp}}^2 + 2) \cdot N_{\text{modes}} + 2 \times (N_{\text{comp}} - 1) + N_{\text{comp}} \cdot N_{\text{RRC}} \cdot (N_{\text{modes}} - 1 + N_{\text{modes}}^2) + N_{\text{comp}} \cdot N_{\text{modes}}$&$N_{\text{comp}}^2 \cdot N_{\text{modes}}^2 + N_{\text{comp}}^2 \cdot N_{\text{modes}} + N_{\text{comp}} + N_{\text{comp}} \cdot N_{\text{RRC}} \cdot (N_{\text{modes}} + N_{\text{modes}}^2) + N_{\text{comp}} \cdot N_{\text{modes}}$&$2 \cdot N_{\text{comp}}$& $2$\\
+% Recuperação da Fase de Portadora &$N_{\text{modes}} \left( \log(N_{\text{comp}}) + 2 \times \frac{N_{\text{comp}} - 1}{N_{\text{comp}}} + B \times (M + 2 \times N) \right)$&$N_{\text{modes}} \left(4 + \log(N_{\text{comp}}) + B \times (1 + M)\right)$&& \\
+% Correção de Rotações Residuais &$10 \times (Tx_{\text{symbols}} - 1) + 4 \times Tx_{\text{symbols}}$&$10 \times Tx_{\text{symbols}}$&$4 + 10 \times Tx_{\text{symbols}}$& $10$\\
+% Descasador de Distribuição &$ \left( N_{\text{mod}} \times (30 \times M^{2} + 48 \times M + 10) + 4 \times M + 1 \right) + \left( N_{\text{modes}} \times M \times N_{\text{mod}} \right) $&$ N_{\text{mod}} \times (12 \times M + 3) + 2 \times N_{\text{modes}} \times M \times N_{\text{mod}} $&$ N_{\text{mod}} \times (3 \times M^{2} + 12 \times M) + M $& $ N_{\text{modes}} \times M \times N_{\text{mod}} $\\
+% \bottomrule
+% \end{tabular}
+% \end{adjustbox}
+% \end{table}
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Equações para a estimativa de operações matemáticas com números complexos}
+\label{tab:equacoes}
+\scriptsize % Reduz o tamanho da fonte
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}[b]
+\begin{tabular}{p{10em} p{15em} p{15em} p{10em} p{7em}}
+\toprule
+\textbf{Bloco} & \textbf{Soma/Subtração} & \textbf{Multiplicação} & \textbf{Divisão} & \textbf{Raiz Quadrada} \\ 
+\midrule
+\textbf{Transmissor} &&&&\\ 
+Casador de Distribuição & $17 \cdot M + 4 \cdot Tx_{\text{symbols}} + 201$ & $2 \cdot Tx_{\text{symbols}}$ & $5 \cdot M + 102$ & --\\
+Modulação Digital &--&--&--& --\\
+\textit{Upsampling} &--&--&--& --\\
+Formatador de pulso RRC & $Tx_{\text{samples}} \cdot N_{\text{RRC}} - 1$ & $Tx_{\text{samples}} \cdot N_{\text{RRC}}$ &--& --\\
+\textbf{Receptor} &&&& \\
+Filtragem Casada RRC & $Rx_{\text{samples}} \cdot N_{\text{RRC}}$ & $Rx_{\text{samples}} \cdot (N_{\text{RRC}} - 1)$ & --& --\\
+Sincronização de Símbolo e Decimação &--&--&--& --\\
+Compensação da Dispersão Cromática & $6 \cdot N_{\text{comp}} \cdot \log_2(N_{\text{comp}})$ & $4 \cdot N_{\text{comp}} \cdot \log_2(N_{\text{comp}})$ &--& --\\
+Estimativa de Offset de Frequência & $3 \cdot N_{\text{comp}} + N_{\text{comp}} \cdot \log_2(N_{\text{comp}})$ & $12 \cdot N_{\text{comp}} + N_{\text{comp}} \cdot \log_2(N_{\text{comp}}) + 3$ &--& --\\
+Equalização Adaptativa & $N_{\text{comp}}^2 \cdot N_{\text{modes}}^2 + (N_{\text{comp}}^2 + 2) \cdot N_{\text{modes}} + 2(N_{\text{comp}} - 1) + N_{\text{comp}} \cdot N_{\text{RRC}} \cdot (N_{\text{modes}} - 1 + N_{\text{modes}}^2) + N_{\text{comp}} \cdot N_{\text{modes}}$ & $N_{\text{comp}}^2 \cdot N_{\text{modes}}^2 + N_{\text{comp}}^2 \cdot N_{\text{modes}} + N_{\text{comp}} + N_{\text{comp}} \cdot N_{\text{RRC}} \cdot (N_{\text{modes}} + N_{\text{modes}}^2) + N_{\text{comp}} \cdot N_{\text{modes}}$ & $2 \cdot N_{\text{comp}}$ & $2$ \\
+Recuperação da Fase de Portadora & $N_{\text{modes}} (\log(N_{\text{comp}}) + 2 \cdot \frac{N_{\text{comp}} - 1}{N_{\text{comp}}} + B \cdot (M + 2N))$ & $N_{\text{modes}} (4 + \log(N_{\text{comp}}) + B \cdot (1 + M))$ &--& --\\
+Correção de Rotações Residuais & $10 \cdot (Tx_{\text{symbols}} - 1) + 4 \cdot Tx_{\text{symbols}}$ & $10 \cdot Tx_{\text{symbols}}$ & $4 + 10 \cdot Tx_{\text{symbols}}$ & $10$ \\
+Descasador de Distribuição \tnote{1} & $(N_{\text{mod}} \cdot (30 M^{2} + 48 M + 10) + 4 M + 1) + (N_{\text{modes}} \cdot M \cdot N_{\text{mod}})$ & $N_{\text{mod}} \cdot (12 M + 3) + 2 N_{\text{modes}} M N_{\text{mod}}$ & $N_{\text{mod}} \cdot (3 M^{2} + 12 M) + M$ & $N_{\text{modes}} \cdot M \cdot N_{\text{mod}}$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item[1] Equação aproximada para operações com valores reais.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
+
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Equações para a estimativa de operações de leitura e escrita em memória}
+\label{tab:equacoesRW}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lll}\toprule
+\textbf{Bloco} & \textbf{Leitura} & \textbf{Escrita} \\ \midrule
+\textbf{Transmissor} &&\\
+Casador de Distribuição & $4 \cdot Tx_{\text{symbols}} + 11 \cdot M$& $2 \cdot Tx_{\text{symbols}} + Tx_{\text{symbols}} \cdot M + 2 \cdot M$ \\ 
+Modulação Digital & $N_{\text{bits}} + M$ & $Tx_{\text{symbols}}$ \\ 
+\textit{Upsampling} &$Tx_{\text{symbols}}$&$Tx_{\text{samples}}$ \\ 
+Formatador de pulso RRC & $Tx_{\text{samples}} + N_{\text{RRC}}$& $Tx_{\text{samples}}$\\ 
+\textbf{Receptor} &&\\ 
+Filtragem Casada RRC &$N_{\text{RRC}} + Rx_{\text{samples}}$& $Rx_{\text{samples}}$\\
+Sincronização de Símbolo e Decimação &$Rx_{\text{samples}}$& $N_{\text{comp}}$\\
+Compensação da Dispersão Cromática &$2 \cdot N_{\text{comp}}$& $N_{\text{comp}}$\\
+Estimativa de Offset de Frequência &$N_{\text{comp}}$& $N_{\text{comp}}$\\
+Equalização Adaptativa &$N_{\text{comp}} + Tx_{\text{symbols}}$& $Tx_{\text{symbols}}$\\
+Recuperação da Fase de Portadora &$Tx_{\text{symbols}} + M$& $Tx_{\text{symbols}}$\\
+Correção de Rotações Residuais & $2 \times Tx_{\text{symbols}}$& $Tx_{\text{symbols}}$\\
+Descasador de Distribuição &$ N_{\text{mod}} + 5 \times M $& $ 2 \times N_{\text{mod}} $\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+

@@ -1,0 +1,68 @@
+\chapter{Arquitetura Conceitual do Hardware}
+\label{chapter:hardware_conceptual_architecture}
+
+% ---------------------------------------------------------------------------
+% Placeholder text using lipsum. Acronyms, citations, tables, and figures are kept.
+% ---------------------------------------------------------------------------
+
+\lipsum[1-2]
+O protocolo \gls*{CV-QKD} é fundamental para sistemas de distribuição quântica de chaves, conforme discutido em~\cite{pirandola2020advances}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{images/top.pdf}
+    \caption{Divisão das etapas de processamento.}
+    \label{fig:top}
+\end{figure}
+
+\lipsum[3-4]
+A arquitetura de hardware dedicada, como FPGAs e ASICs, permite o processamento eficiente de algoritmos complexos, incluindo \gls*{DSP} e \gls*{ADC}, conforme destacado em~\cite{huang2016quantum}.
+
+\section{Visão Geral}
+
+\lipsum[5]
+A modularização do sistema CV-QKD é importante para garantir flexibilidade e escalabilidade~\cite{li2020high}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/top_diagram.pdf}
+    \caption{Diagrama de blocos da arquitetura proposta.}
+    \label{fig:top_diagram}
+\end{figure}
+
+\lipsum[6]
+O uso de aceleradores especializados e processadores programáveis, como RISC-V~\cite{waterman2016design, dorflinger2021comparative, xin2020vpqc}, é recomendado para otimizar o desempenho do sistema.
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.2}
+\centering
+\caption{Exemplo de módulos do sistema CV-QKD.}
+\label{tab:modules}
+\begin{tabular}{ll}
+\toprule
+\textbf{Módulo} & \textbf{Descrição} \\
+\midrule
+Host & Gerenciamento do sistema \\
+DSP & Processamento digital de sinais \\
+Acelerador LDPC & Reconciliação de informação \\
+Memória Cache & Compartilhamento eficiente de dados \\
+DAC/ADC & Conversão de sinais \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lipsum[7]
+A arquitetura baseada em RISC-V oferece flexibilidade para adaptação a diferentes protocolos e requisitos de segurança~\cite{xin2020vpqc}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{images/cv-qkd_dsp.pdf}
+    \caption{Etapas de DSP envolvidas na codificação e recuperação de informação.}
+    \label{fig:dsp_architecture}
+\end{figure}
+
+\lipsum[8]
+% Fim do capítulo
+
+
+

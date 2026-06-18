@@ -1,0 +1,132 @@
+\chapter{Introdução}
+\label{chapter:introduction}
+
+% ---------------------------------------------------------------------------
+% Tutorial: Como estruturar o relatório e usar o template QuIIN (quiin.cls)
+% ---------------------------------------------------------------------------
+
+Esta seção apresenta um tutorial prático sobre como estruturar a introdução do seu relatório ou tese utilizando o template QuIIN (\texttt{quiin.cls}). O template QuIIN foi desenvolvido para facilitar a organização de documentos acadêmicos conforme as normas ABNT, oferecendo suporte a múltiplos idiomas, siglas, figuras, citações e outros recursos essenciais.
+
+\section{Como estruturar a introdução}
+
+A introdução deve abordar os seguintes pontos:
+\begin{itemize}
+    \item Apresentar o contexto e a motivação do trabalho.
+    \item Definir claramente o problema e os objetivos.
+    \item Resumir o escopo e a organização do documento.
+    \item Destacar a relevância e as contribuições esperadas.
+\end{itemize}
+
+\section{Como usar o template QuIIN}
+
+Para utilizar o template QuIIN, defina a classe do documento no início do arquivo principal:
+\begin{verbatim}
+\documentclass{packages/quiin}
+\end{verbatim}
+
+Configure os metadados do documento, como título, autores, projeto e revisões, utilizando comandos como:
+\begin{verbatim}
+\tituloPT{Título do trabalho}
+\idioma{PT} % PT para português, EN para inglês
+\elaborado{Nome do autor}
+\revisado{Nome do revisor}
+\addrevisao{Data}{Descrição}
+\end{verbatim}
+
+Inclua listas de figuras, tabelas, siglas e outros elementos conforme necessário:
+\begin{verbatim}
+\incluilistadefiguras
+\incluilistadetabelas
+\incluilistadesiglas
+\end{verbatim}
+
+Carregue as siglas e abreviações utilizadas no texto:
+\begin{verbatim}
+\loadglsentries[main]{tex/acronimos}
+\end{verbatim}
+
+% ---------------------------------------------------------------------------
+% Exemplos práticos de uso do template
+% ---------------------------------------------------------------------------
+
+\section{Exemplos práticos}
+
+% Example: Figure
+\subsection{Figuras}
+
+Para inserir uma figura, utilize o ambiente \texttt{figure} e faça referência a ela no texto:
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/general_cv-qkd_system.pdf}
+    \caption{Exemplo de figura no template QuIIN.}
+    \label{fig:exemplo}
+\end{figure}
+
+Como mostrado na Figura~\ref{fig:exemplo}, é possível adicionar imagens e legendas facilmente.
+
+% Example: Acronym
+\subsection{Siglas e abreviações}
+
+Defina as siglas em um arquivo separado (por exemplo, \texttt{tex/acronimos.tex}) e carregue-as com:
+
+\begin{verbatim}
+\loadglsentries[main]{tex/acronimos}
+\end{verbatim}
+
+Utilize as siglas no texto com o comando \texttt{\textbackslash gls*}, por exemplo: 
+O protocolo \gls*{CV-QKD} permite distribuição segura de chaves.
+
+% Example: Citation
+\subsection{Citações}
+
+Utilize BibTeX e o estilo de citação ABNT para referências bibliográficas:
+
+\begin{verbatim}
+\bibliography{references}
+\end{verbatim}
+
+Para citar no texto, utilize:
+A distribuição quântica de chaves é discutida em~\cite{pirandola2020advances}.
+
+% ---------------------------------------------------------------------------
+% Recursos do template
+% ---------------------------------------------------------------------------
+
+\section{Recursos do template}
+
+O template QuIIN oferece:
+\begin{itemize}
+    \item Suporte a documentos em português e inglês.
+    \item Listas automáticas de figuras, tabelas, siglas, algoritmos e códigos-fonte.
+    \item Capa e folha de rosto personalizáveis.
+    \item Citações e bibliografia conforme ABNT.
+    \item Organização modular para capítulos e apêndices.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+% Sugestão de estrutura para a introdução
+% ---------------------------------------------------------------------------
+
+\section{Exemplo de estrutura para a introdução}
+
+Uma sugestão de estrutura para a introdução:
+\begin{itemize}
+    \item \textbf{Contexto e motivação:} Descreva o cenário e a importância do tema.
+    \item \textbf{Problema:} Apresente o problema que será abordado.
+    \item \textbf{Objetivos:} Liste os objetivos gerais e específicos.
+    \item \textbf{Escopo:} Defina o que será tratado no documento.
+    \item \textbf{Organização:} Resuma a estrutura das seções do trabalho.
+\end{itemize}
+
+\section{Conclusão}
+
+Seguindo este tutorial e utilizando o template QuIIN, você poderá preparar documentos acadêmicos com estrutura clara e formatação profissional, atendendo às exigências das normas ABNT.
+
+% ---------------------------------------------------------------------------
+% Exemplos de uso de siglas, figuras e citações
+% ---------------------------------------------------------------------------
+
+O protocolo \gls*{CV-QKD} representa um avanço importante em comunicações seguras, permitindo geração de chaves simétricas com segurança incondicional~\cite{pirandola2020advances}. A Figura~\ref{fig:exemplo} ilustra uma arquitetura típica de sistema. O pós-processamento eficiente e o uso de \gls*{DSP} em tempo real são essenciais para a implementação prática, exigindo soluções otimizadas de hardware e software.
+
+% End of tutorial

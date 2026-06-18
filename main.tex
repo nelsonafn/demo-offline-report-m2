@@ -1,0 +1,181 @@
+% ------------------------------------------------------------------------
+% QuIIN Report Template
+% Maintainer: Nelson Alves Ferreira Neto (nelson.neto@fieb.org)
+% Based on ABNT NBR 14724:2011 - Information and documentation - Academic works - Presentation
+% ------------------------------------------------------------------------
+
+\documentclass{packages/quiin}
+
+% ---------------------------------------------------------------------------
+% Optional packages
+% ---------------------------------------------------------------------------
+\usepackage{rotating}           % Used to rotate text
+\usepackage[all,knot,arc,import,poly]{xy}   % Package for graphical drawings
+\usepackage{soul}
+\usepackage{svg}
+\usepackage{threeparttable}
+\usepackage{lscape}
+\usepackage{lipsum}
+% This package may conflict with other graphic packages such as ``pictex''
+% Use only one of the conflicting packages
+\newcommand{\VerbL}{0.52\textwidth}
+\newcommand{\LatL}{0.42\textwidth}
+
+% ---------------------------------------------------------------------------
+
+% ---------------------------------------------------------------------------
+% Document metadata for COVER and TITLE PAGE
+% ---------------------------------------------------------------------------
+\idioma{PT} % Main language of the document (PT = Portuguese / EN = English)
+
+% Document title
+\tituloPT{Título Exemplo do Template QuIIN}
+% Date of last document version
+\data{18}{07}{2025} 
+% Project name
+\projeto{Projeto Exemplo do Template QuIIN}
+% Report type name
+\nomedoc{Relatório Conceitual de Hardware}
+% Team who prepared the project, add \\ at the end of each name
+\elaborado{Autor Exemplo 1,
+            \\Autor Exemplo 2,
+            \\Autor Exemplo 3, 
+            \\Autor Exemplo 4.
+            }
+% Team who reviewed the project, add \\ at the end of each name
+\revisado{Revisor Exemplo}
+% Approval and responsible for the project
+% \aprovado{Aprovador Exemplo}
+% Project responsible
+% \responsavel{Responsável Exemplo}
+% Project revisions, add a separate command for each new revision
+\addrevisao{17/06/2025}{Criação da estrutura do documento}
+\addrevisao{09/07/2025}{Primeira versão}
+\addrevisao{18/07/2025}{Revisão}
+% \addrevisao{03/02/2025}{Segunda versão}
+% \addrevisao{08/02/2025}{Versão Final}
+
+% ----------------------------------------------------------
+% PRE-TEXTUAL ELEMENTS
+% ----------------------------------------------------------
+% Load acronyms used in the text; update/adapt acronimos.tex manually at the end
+% This way, acronyms are stored in a single place, making revisions and changes easier
+\loadglsentries[main]{tex/acronimos}
+
+
+% Include list of figures
+\incluilistadefiguras
+
+% Include list of tables
+\incluilistadetabelas
+
+% Include list of charts
+% \incluilistadequadros
+
+% Include list of algorithms
+% \incluilistadealgoritmos
+
+% Include list of source codes
+% \incluilistadecodigos
+
+% Include list of acronyms and abbreviations
+\incluilistadesiglas
+%\printglossaries
+
+% Include list of symbols
+% \incluilistadesimbolos
+
+
+
+% ----
+% Start of document
+% ----
+
+\begin{document}
+
+% ----------------------------------------------------------
+% TEXTUAL ELEMENTS
+% ----------------------------------------------------------
+\textual
+
+% Load acronyms in the document
+%\input{tex/siglas}
+\input{tex/glossario}
+
+\input{tex/introduction}
+\input{tex/computer_requirements}
+\input{tex/hardware_conceptual_architecture}
+\input{tex/considerations}
+\input{tex/conclusion}
+
+%\input{tex/fundamentacao}
+
+% ---
+% Ends the bookmark part in the PDF, so the next bookmark starts at root
+% ---
+\bookmarksetup{startatroot}% 
+% ---
+
+% ----------------------------------------------------------
+% POST-TEXTUAL ELEMENTS
+% ----------------------------------------------------------
+\postextual
+
+% ----------------------------------------------------------
+% Bibliographic references
+% ----------------------------------------------------------
+\bibliography{references}
+
+% ---------------------------------------------------------------------
+% GLOSSARY
+% ---------------------------------------------------------------------
+% An easy way to check which acronyms were used in the text is to use the commands 
+% \glsaddall 
+% \printglossaries
+% Only acronyms actually used will appear in the glossary, but this must be executed at the end of the text.
+
+% % File containing definitions that will appear in the glossary
+% \input{tex/glossario}
+% % Command to include all definitions from glossario.tex
+% \glsaddall
+% % Print the glossary
+% \printglossaries
+
+% ----------------------------------------------------------
+% Appendices
+% ----------------------------------------------------------
+
+% ---
+% Start appendices
+% ---
+\begin{apendicesenv}
+
+    % \chapter{Basic document using the QuIIN class}
+    % \label{chapter:basic-document}
+    % \input{tex/appendix/documento-basico}
+
+
+\end{apendicesenv}
+% ---
+
+% ----------------------------------------------------------
+% Annexes
+% ----------------------------------------------------------
+
+% ---
+% Start annexes
+% ---
+\begin{anexosenv}
+
+    \chapter{Operações elementares em uma operação complexa } 
+    \label{chapter:operacoes_complexas}
+    \input{tex/annex/operacoes_complexas}
+
+    \chapter{Equações parametrizáveis para estimativa de operações nos blocos de DSP} 
+    \label{chapter:operacoes_equacoes}
+    \input{tex/annex/operacoes_equacoes}
+
+\end{anexosenv}
+% ---
+
+\end{document}

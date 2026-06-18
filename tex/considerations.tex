@@ -1,0 +1,67 @@
+\chapter{Considerações}
+\label{chapter:manufacturing_and_tooling_considerations}
+
+% ---------------------------------------------------------------------------
+% Placeholder text using lipsum. Acronyms, citations, tables, and figures are kept.
+% ---------------------------------------------------------------------------
+
+\lipsum[1-2]
+O desenvolvimento de sistemas digitais dedicados para aplicações críticas, como a \gls*{CV-QKD}, exige uma abordagem metodológica abrangente~\cite{harris2021digital}.
+
+\section{Tecnologia Alvo}
+
+\lipsum[3]
+Os \gls*{FPGA}s são valiosos para prototipagem, enquanto \gls*{ASIC}s proporcionam maior velocidade e menor consumo energético~\cite{harris2021digital}. \gls*{GPU}s são empregadas em ambientes de \gls*{HPC} para acelerar simulações e otimizar parâmetros do sistema.
+
+\begin{table}[htpb]
+\centering
+\caption{Exemplo de comparação entre tecnologias de hardware.}
+\label{tab:tech_comparison}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tecnologia} & \textbf{Vantagem} & \textbf{Desvantagem} \\
+\midrule
+FPGA & Flexibilidade & Menor eficiência em larga escala \\
+ASIC & Alta performance & Alto custo inicial \\
+GPU & Paralelismo massivo & Consumo energético elevado \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ferramentas de Desenvolvimento}
+
+\lipsum[4]
+Frameworks como \textit{CV-QKD-ModSim} em Python facilitam simulações e validação de algoritmos~\cite{relatorioQKD2024}. Outros frameworks incluem \textit{OptiCommPy}~\cite{da2024opticommpy}, \gls*{QOSST}~\cite{pietri2024qosst}, \textit{CVsim}~\cite{laudenbachcvsim}, \gls*{IRforCV-QKD}~\cite{eray_ir_cvqkd}, \textit{VPItransmissionMaker}~\cite{al2009implementation} e \textit{OptiSystem}~\cite{optisystem}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/vector_add.png}
+    \caption{Exemplo de fluxo de ferramentas de desenvolvimento para sistemas CV-QKD.}
+    \label{fig:tooling_example}
+\end{figure}
+
+\lipsum[5]
+HDLs são utilizados para descrever circuitos digitais em \gls*{RTL}. Ferramentas de \gls*{HLS} permitem converter código de alto nível em hardware físico~\cite{Cui2025An, Meacci2024Hardware}.
+
+\section{Estratégia de Protótipo}
+
+\lipsum[6]
+A abordagem incremental inclui prototipagem em \gls*{FPGA}, validação em \textit{testbed} óptico e migração para \gls*{ASIC}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/datapath_multi_simd.png}
+    \caption{Estratégia de prototipagem para sistemas CV-QKD.}
+    \label{fig:prototype_strategy}
+\end{figure}
+
+\lipsum[7]
+A modelagem em ponto fixo é indispensável para o desenvolvimento eficiente das microarquiteturas de hardware, tanto para \gls*{FPGA} quanto para \gls*{ASIC}.
+
+\section{Síntese dos principais achados}
+
+\lipsum[8]
+Requisitos críticos incluem segurança incondicional baseada em mecânica quântica, eficiência operacional, precisão na estimação de parâmetros, geração de números verdadeiramente aleatórios, baixa complexidade computacional, robustez em canais ruidosos e compatibilidade com hardware dedicado como \gls*{FPGA}s e \gls*{ASIC}s.
+
+% End of placeholder
+

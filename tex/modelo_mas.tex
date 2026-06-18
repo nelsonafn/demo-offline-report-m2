@@ -1,0 +1,382 @@
+\chapter{Introdução}
+\label{sec:top_intro}
+[Purpose, scope, revision history. ]
+
+\chapter{Visão geral do Sistema}
+- High-level block diagram of the SoC. 
+- Key features and performance targets. 
+- References (e.g., system requirements, HSI document). 
+
+\section{Descrição de Alto Nível}
+[Descrição textual do funcionamento sistêmico, definindo o algoritmo ou fluxo de dados principal. Utilize equações matemáticas se necessário.]
+
+\section{Diagrama de Blocos do Sistema}
+[Inserir diagrama de blocos mostrando a estrutura do sistema em alto nível.]
+
+\chapter{Requisitos}
+\label{sec:top_req}
+%Este sistema utiliza o método \textbf{MoSCoW} (\textit{Must have, Should have, Could have, Won't have}) para a classificação de prioridades. A nomenclatura obedece ao padrão \texttt{TIPO-PRIORIDADE-ID}.
+
+\section{Requisitos Funcionais (RF)}
+[As funcionalidades do hardware são definidas nesta seção. As sentenças devem obedecer ao padrão: \textbf{"O [IP/Módulo] deve [ação] quando [evento/condição]..."}. A classificação de prioridades segue o padrão definido no Apêndice.]
+
+\begin{table}[ht]
+	\centering
+	\caption{Lista de Requisitos Funcionais}
+	\label{tab:rf_list}
+	\begin{tabular}{l l}
+		\hline
+		\normalfont \textbf{ID} & \textbf{Descrição} \\
+		\hline
+		RFM\_01 & \textbf{Nome do Requisito:} O sistema deve [...] quando [...] \\
+		\hline
+		RFS\_01 & \textbf{Otimização:} O módulo deve [...] quando [...] \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\section{Requisitos Não Funcionais (NRF)}
+As restrições de comportamento e limites físicos do hardware são estabelecidas nesta seção.
+
+\begin{table}[ht]
+	\centering
+	\caption{Lista de Requisitos Não Funcionais}
+	\label{tab:nrf_list}
+	\begin{tabular}{l l}
+		\hline
+		\normalfont \textbf{ID} & \textbf{Descrição} \\
+		\hline
+		NRFM\_01 & \textbf{Frequência de Clock:} O sistema deve operar com $f_{max} \ge$ [X] MHz no pior caso. \\
+		\hline
+		NRFS\_01 & \textbf{Área:} O hardware deve ocupar menos de [X]\% das LUTs disponíveis. \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\chapter{Interfaces Externas e Protocolos}
+\label{sec:top_interfaces}
+[Definição detalhada dos pinos de entrada e saída.]
+
+\begin{table}[ht]
+	\centering
+	\caption{Sinais de Top-Level}
+	\label{tab:interfaces}
+	\begin{tabular}{T c c c l}
+		\hline
+		\normalfont \textbf{Nome} & \textbf{Tipo} & \textbf{Direção} & \textbf{Largura} & \textbf{Descrição} \\
+		\hline
+		clk\_i & Clock & in & 1 & Clock sistêmico \\
+		\hline
+		rst\_n\_i & Reset & in & 1 & Reset assíncrono, ativo em nível baixo \\
+		\hline
+		data\_i & Data & in & G\_DATA\_WIDTH & Dados de entrada \\
+		\hline
+		valid\_i & Control & in & 1 & Sinal de validade da entrada \\
+		\hline
+		ready\_o & Control & out & 1 & Sinal de pronto para receber dados \\
+		\hline
+		data\_o & Data & out & G\_DATA\_WIDTH & Dados de saída processados \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\chapter{[Nome do Bloco]}
+\label{chap:nome_do_bloco}
+
+\section{Introdução}
+\label{sec:introducao}
+
+\subsection{Contexto e Motivação}
+[Descrever o problema que o hardware resolve, o contexto do projeto e a motivação para sua criação.]
+
+\subsection{Objetivos}
+[Listar os objetivos gerais e específicos. O que o sistema deve entregar ao final do processamento?]
+
+\subsection{Referências Técnicas}
+[Listar documentos, normas ou literaturas utilizadas como base para este projeto. (Opcional)]
+
+\section{Visão Geral}
+\label{sec:visao_geral}
+
+\subsection{Descrição de Alto Nível}
+[Descrição textual do funcionamento sistêmico, definindo o algoritmo ou fluxo de dados principal. Utilize equações matemáticas se necessário.]
+
+\subsection{Diagrama de Blocos do Sistema}
+[Inserir diagrama de blocos mostrando a estrutura do sistema em alto nível.]
+
+\section{Requisitos do Sistema}
+\label{sec:requisitos}
+
+%Este sistema utiliza o método \textbf{MoSCoW} (\textit{Must have, Should have, Could have, Won't have}) para a classificação de prioridades. A nomenclatura obedece ao padrão \texttt{TIPO-PRIORIDADE-ID}.
+
+\subsection{Requisitos Funcionais (RF)}
+[As funcionalidades do hardware são definidas nesta seção. As sentenças devem obedecer ao padrão: \textbf{"O [IP/Módulo] deve [ação] quando [evento/condição]..."}. A classificação de prioridades segue o padrão definido no Apêndice.]
+
+\begin{table}[ht]
+	\centering
+	\caption{Lista de Requisitos Funcionais}
+	\label{tab:rf_list}
+	\begin{tabular}{l l}
+		\hline
+		\normalfont \textbf{ID} & \textbf{Descrição} \\
+		\hline
+		RFM\_01 & \textbf{Nome do Requisito:} O sistema deve [...] quando [...] \\
+		\hline
+		RFS\_01 & \textbf{Otimização:} O módulo deve [...] quando [...] \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{Requisitos Não Funcionais (NRF)}
+As restrições de comportamento e limites físicos do hardware são estabelecidas nesta seção.
+
+\begin{table}[ht]
+	\centering
+	\caption{Lista de Requisitos Não Funcionais}
+	\label{tab:nrf_list}
+	\begin{tabular}{l l}
+		\hline
+		\normalfont \textbf{ID} & \textbf{Descrição} \\
+		\hline
+		NRFM\_01 & \textbf{Frequência de Clock:} O sistema deve operar com $f_{max} \ge$ [X] MHz no pior caso. \\
+		\hline
+		NRFS\_01 & \textbf{Área:} O hardware deve ocupar menos de [X]\% das LUTs disponíveis. \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+\section{Parâmetros de Configuração}
+\label{sec:parametros}
+[Parâmetros utilizados para definir o hardware em tempo de síntese (Generics/Parameters).]
+
+\begin{table}[ht]
+	\centering
+	\caption{Parâmetros Globais}
+	\label{tab:parameters}
+	\begin{tabular}{l l c}
+		\hline
+		\normalfont \textbf{Parâmetro} & \textbf{Descrição} & \textbf{Valor Padrão} \\
+		\hline
+		G\_DATA\_WIDTH & Largura do barramento de dados & 32 \\
+		\hline
+		G\_ADDR\_WIDTH & Largura do barramento de endereços & 12 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\section{Interfaces Externas e Protocolos}
+\label{sec:interfaces}
+[Definição detalhada dos pinos de entrada e saída.]
+
+\begin{table}[ht]
+	\centering
+	\caption{Sinais de Top-Level}
+	\label{tab:interfaces}
+	\begin{tabular}{T c c c l}
+		\hline
+		\normalfont \textbf{Nome} & \textbf{Tipo} & \textbf{Direção} & \textbf{Largura} & \textbf{Descrição} \\
+		\hline
+		clk\_i & Clock & in & 1 & Clock sistêmico \\
+		\hline
+		rst\_n\_i & Reset & in & 1 & Reset assíncrono, ativo em nível baixo \\
+		\hline
+		data\_i & Data & in & G\_DATA\_WIDTH & Dados de entrada \\
+		\hline
+		valid\_i & Control & in & 1 & Sinal de validade da entrada \\
+		\hline
+		ready\_o & Control & out & 1 & Sinal de pronto para receber dados \\
+		\hline
+		data\_o & Data & out & G\_DATA\_WIDTH & Dados de saída processados \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\section{Arquitetura de Clock e Reset}
+\label{sec:clock_reset}
+
+\subsection{Política de Clock}
+
+\begin{table}[H]
+	\centering
+	\caption{Definição de Clocks}
+	\label{tab:clocking_pa_accelerator}
+	\begin{tabular}{T c c c}
+		\hline
+		\normalfont \textbf{Nome} & \textbf{Frequência Alvo} & \textbf{Borda Ativa} & \textbf{Ciclo de Trabalho} \\
+		\hline
+		clk & 200 MHz & Borda de subida (\textit{posedge}) & 50\% \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{Política de Reset}
+
+\begin{table}[H]
+	\centering
+	\caption{Definição de Resets}
+	\label{tab:reset_pa_accelerator}
+	\begin{tabular}{T c c}
+		\hline
+		\normalfont \textbf{Nome} & \textbf{Tipo} & \textbf{Nível Ativo} \\
+		\hline
+		rst\_n & Assíncrono & Ativo em nível baixo (\textit{low}) \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+\section{Mapa de Registradores}
+\label{sec:mapa_registradores}
+[Utilizado para configuração e controle via barramento (ex: AXI-Lite).]
+
+\begin{table}[ht]
+	\centering
+	\caption{Registradores de Barramento}
+	\label{tab:mapa_registradores}
+	\begin{tabular}{T T c c l}
+		\hline
+		\normalfont \textbf{Offset} & \textbf{Nome} & \textbf{Acesso} & \textbf{Reset} & \textbf{Descrição} \\
+		\hline
+		0x00 & CTRL\_REG & R/W & 0x0...0 & Controle de Início/Parada \\
+		\hline
+		0x04 & STATUS\_REG & R & 0x0...1 & Status de pronto e erros \\
+		\hline
+		0x08 & CONFIG\_REG & R/W & 0x0...F & Parâmetros dinâmicos \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\section{Detalhamento da Microarquitetura}
+\label{sec:microarquitetura}
+[Descrição geral do sistema, apresentação breve sobre os sub-blocos existentes e como eles se conectam entre si. Utilize diagramas para ilustrar o funcionamento do sistema. As próximas sub-seções deverão detalhar cada sub-bloco que compõe o sistema. Cada sub-bloco deve ter sua própria seção. O primeiro sub-bloco deve ser sempre o bloco topo do projeto.
+Explique aqui como os blocos se comunicam entre si e qual o papel de cada um. Faça uma explicação em alto nível, a explicação detalhada será feita na subseção de cada sub-bloco.]
+
+\subsection{Visão Geral e Conectividade}
+[Apresentação breve sobre os sub-blocos existentes e como eles se conectam entre si.]
+
+\subsection{[Nome do Sub-bloco]}
+[O primeiro sub-bloco detalhado deve ser sempre o bloco topo do projeto. Esta seção deve ser repetida para cada sub-bloco relevante. ]
+
+\subsubsection{Descrição Funcional}
+[O que este bloco faz especificamente e seu papel na cadeia de processamento. Deixar claro o que esse sub-bloco deve fazer e como ele se conecta com os outros sub-blocos.] 
+
+\subsubsection{Requisitos Locais}
+
+\begin{table}[ht]
+	\centering
+	\caption{Requisitos Funcionais (RF) do Sub-bloco}
+	\label{tab:rf_lb}
+	\begin{tabular}{l l}
+		\hline
+		\normalfont \textbf{ID} & \textbf{Descrição} \\
+		\hline
+		RFM\_LB\_01 & \textbf{Ação Local:} O sub-bloco deve [...] quando [...] \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+	\centering
+	\caption{Requisitos Não Funcionais (NRF) do Sub-bloco}
+	\label{tab:nrf_lb}
+	\begin{tabular}{l l}
+		\hline
+		\normalfont \textbf{ID} & \textbf{Descrição} \\
+		\hline
+		NRFM\_LB\_01 & \textbf{Constraint Local:} A latência máxima deve ser de [X] ciclos. \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Diagrama de Microarquitetura Interna}
+[Inserir diagrama detalhado (datapath e controle) do sub-bloco.]
+
+\subsubsection{Parâmetros de Configuração Locais}
+[Parâmetros de configuração específicos deste sub-bloco.]
+
+\begin{table}[ht]
+	\centering
+	\caption{Parâmetros Locais}
+	\label{tab:sub_params}
+	\begin{tabular}{l l c}
+		\hline
+		\normalfont \textbf{Parâmetro} & \textbf{Descrição} & \textbf{Valor Padrão} \\
+		\hline
+		LP\_EXAMPLE & Parâmetro de exemplo local & 10 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Entradas e saídas}
+[Tabela de sinais internos que comunicam este sub-bloco com os demais componentes do sistema.]
+
+\begin{table}[ht]
+	\centering
+	\caption{Interfaces do Sub-bloco}
+	\label{tab:sub_interfaces}
+	\begin{tabular}{l c c l}
+		\hline
+		\normalfont \textbf{Nome} & \textbf{Direção} & \textbf{Largura} & \textbf{Descrição} \\
+		\hline
+		sub\_data\_i & in & LP\_EXAMPLE & Entrada de dados local \\
+		\hline
+		sub\_data\_o & out & LP\_EXAMPLE & Saída de dados processados \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+\subsubsection{Lógica de Controle e FSM}
+
+[Explicar o funcionamento da máquina de estados. Criar figura com os estados. Criar tabela com operações por estado e lógica de transição da FSM, colunas: Estado Atual Operações (Saídas e Incrementos) Lógica de Próximo Estado.Utilize formas ovais para definir os estados da FSM no Diagrama de máquina de estados]
+
+\begin{table}[ht]
+	\centering
+	\caption{Transição de Estados da FSM}
+	\label{tab:sub_fsm}
+	\begin{tabular}{l l l}
+		\hline
+		\normalfont \textbf{Estado Atual} & \textbf{Operações} & \textbf{Lógica de Próximo Estado} \\
+		\hline
+		ST\_IDLE & output\_o = 0 & Se start\_i então ST\_PROC senão ST\_IDLE \\
+		\hline
+		ST\_PROC & output\_o = data\_reg & Se done\_i então ST\_DONE senão ST\_PROC \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Diagrama de Temporização (Waveforms)}
+[Inserir waveforms que ilustram o comportamento temporal do sub-bloco]
+
+
+\section{Estimativa de Recursos e Desempenho}
+\label{sec:estimativas}
+
+\begin{table}[ht]
+	\centering
+	\caption{Métricas Finais Estimadas}
+	\label{tab:estimativas}
+	\begin{tabular}{l c}
+		\hline
+		\normalfont \textbf{Recurso} & \textbf{Estimativa Nominal} \\
+		\hline
+		LUTs & 5000 \\
+		\hline
+		Flip-Flops & 2000 \\
+		\hline
+		DSP Blocks & 10 \\
+		\hline
+		BRAM (Kbits) & 128 \\
+		\hline
+		Latência Total & 100 ciclos \\
+		\hline
+		Max Clock ($f_{max}$) & 150 MHz \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\chapter{Appendices}
+- Glossary, acronyms. 
+- RTL coding guidelines. 
